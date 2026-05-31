@@ -43,6 +43,42 @@ Designed for molecular biology labs using helper phages (e.g., M13K07) during ph
 
 ---
 
+## 🌐 Streamlit Web App
+
+A Streamlit port (`streamlit_app.py`) is available for browser-based use
+and tailnet deployment. It reproduces the same formulas and formatting as
+the desktop app.
+
+### Run locally
+
+```bash
+pip install streamlit
+streamlit run streamlit_app.py --server.port 8506 --server.address 127.0.0.1
+```
+
+### Server / tailnet deployment
+
+The app is designed to run behind a path-stripping reverse proxy (e.g.,
+Tailscale Serve at `https://ywserver-lab.taila5628e.ts.net/phagecalc/`).
+The proxy strips the `/phagecalc` prefix before forwarding to the app.
+Do **not** set `--server.baseUrlPath`; rely on relative assets only.
+
+Canonical command (bind to localhost only):
+
+```bash
+streamlit run streamlit_app.py --server.port 8506 --server.address 127.0.0.1
+```
+
+### Parity test
+
+```bash
+python3 test_parity.py       # 6/6 tests pass
+# or
+python3 -m pytest test_parity.py -v
+```
+
+---
+
 ## 📦 Installation
 
 Use precompiled releases or compile by yourself:
