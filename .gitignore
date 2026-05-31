@@ -17,3 +17,6 @@ build/
 
 # macOS
 .DS_Store
+
+# macOS app bundle (do not commit)
+*.app/
